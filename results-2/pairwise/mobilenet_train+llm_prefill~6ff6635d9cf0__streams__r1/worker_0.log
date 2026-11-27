@@ -1,0 +1,2 @@
+[worker] t0 mobilenet_train: 280.5 samples/s p99=238.5 ms steps=263
+[worker] t1 llm_prefill: 13653.3 tokens/s p99=317.9 ms steps=200

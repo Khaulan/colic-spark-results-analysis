@@ -1,0 +1,1 @@
+[worker] t5 bert_infer: 163.7 samples/s p99=50.6 ms steps=1842

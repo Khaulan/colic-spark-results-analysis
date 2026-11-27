@@ -1,0 +1,2 @@
+[worker] t0 resnet50_train: 199.5 samples/s p99=428.3 ms steps=187
+[worker] t1 lora_llm: 2935.5 tokens/s p99=823.7 ms steps=86

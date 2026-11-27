@@ -1,0 +1,177 @@
+{
+  "name": "mps_provisioning",
+  "workloads_file": "../workloads.yaml",
+  "output_dir": "results",
+  "repetitions": 5,
+  "seed": 5,
+  "cooldown_s": 20,
+  "mechanisms": [
+    "isolated",
+    "mps"
+  ],
+  "run": {
+    "mode": "duration",
+    "duration": 90,
+    "warmup_iters": 20
+  },
+  "monitor": {
+    "interval": 0.1,
+    "dcgm": false
+  },
+  "scenarios": [
+    {
+      "name": "train_pct",
+      "group": "mps_pct_resnet",
+      "tasks": [
+        "resnet50_train",
+        {
+          "use": "resnet50_infer",
+          "arrival_rate": 50,
+          "slo_ms": 50
+        }
+      ],
+      "sweep": {
+        "field": "mps_thread_pct",
+        "task_index": 0,
+        "values": [
+          20,
+          40,
+          60,
+          80,
+          100
+        ]
+      }
+    },
+    {
+      "name": "train_pct_timeslice",
+      "group": "mps_pct_resnet",
+      "tasks": [
+        "resnet50_train",
+        {
+          "use": "resnet50_infer",
+          "arrival_rate": 50,
+          "slo_ms": 50
+        }
+      ],
+      "mechanisms": [
+        "timeslice"
+      ]
+    },
+    {
+      "name": "lora_pct",
+      "group": "mps_pct_llm",
+      "tasks": [
+        "lora_llm",
+        "llm_infer"
+      ],
+      "sweep": {
+        "field": "mps_thread_pct",
+        "task_index": 0,
+        "values": [
+          20,
+          40,
+          60,
+          80,
+          100
+        ]
+      }
+    },
+    {
+      "name": "lora_pct_timeslice",
+      "group": "mps_pct_llm",
+      "tasks": [
+        "lora_llm",
+        "llm_infer"
+      ],
+      "mechanisms": [
+        "timeslice"
+      ]
+    }
+  ],
+  "workloads": {
+    "resnet50_train": {
+      "workload": "resnet50_train",
+      "batch_size": 64,
+      "precision": "bf16"
+    },
+    "mobilenet_train": {
+      "workload": "mobilenet_train",
+      "batch_size": 64,
+      "precision": "bf16"
+    },
+    "vit_train": {
+      "workload": "vit_train",
+      "batch_size": 32,
+      "precision": "bf16"
+    },
+    "resnet50_infer": {
+      "workload": "resnet50_infer",
+      "batch_size": 8,
+      "precision": "bf16"
+    },
+    "bert_finetune": {
+      "workload": "bert_finetune",
+      "batch_size": 32,
+      "seq_len": 128,
+      "precision": "bf16"
+    },
+    "bert_infer": {
+      "workload": "bert_infer",
+      "batch_size": 8,
+      "seq_len": 128,
+      "precision": "bf16"
+    },
+    "llm_infer": {
+      "workload": "llm_infer",
+      "model": "tinyllama-1.1b",
+      "batch_size": 1,
+      "prompt_len": 128,
+      "max_new_tokens": 64,
+      "precision": "bf16"
+    },
+    "llm_infer_b8": {
+      "workload": "llm_infer",
+      "model": "tinyllama-1.1b",
+      "batch_size": 8,
+      "prompt_len": 128,
+      "max_new_tokens": 64,
+      "precision": "bf16"
+    },
+    "llm_prefill": {
+      "workload": "llm_prefill",
+      "model": "tinyllama-1.1b",
+      "batch_size": 4,
+      "prompt_len": 1024,
+      "precision": "bf16"
+    },
+    "lora_llm": {
+      "workload": "lora_llm",
+      "model": "tinyllama-1.1b",
+      "batch_size": 4,
+      "seq_len": 512,
+      "precision": "bf16"
+    },
+    "llm_infer_slo": {
+      "workload": "llm_infer",
+      "model": "tinyllama-1.1b",
+      "batch_size": 1,
+      "prompt_len": 128,
+      "max_new_tokens": 32,
+      "precision": "bf16"
+    },
+    "llama3b_infer": {
+      "workload": "llm_infer",
+      "model": "llama-3b",
+      "batch_size": 1,
+      "prompt_len": 128,
+      "max_new_tokens": 64,
+      "precision": "bf16"
+    },
+    "cpu_stress": {
+      "workload": "cpu_membw_stress",
+      "threads": 8,
+      "array_gb": 1.0,
+      "save_steps": false
+    }
+  }
+}

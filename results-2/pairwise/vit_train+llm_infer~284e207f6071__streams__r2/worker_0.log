@@ -1,0 +1,2 @@
+[worker] t0 vit_train: 166.4 samples/s p99=195.4 ms steps=312
+[worker] t1 llm_infer: 11.7 tokens/s p99=5094.7 ms steps=11

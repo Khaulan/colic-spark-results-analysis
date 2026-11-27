@@ -1,0 +1,2 @@
+[worker] t0 llm_infer: 17.4 tokens/s p99=45102.5 ms steps=98
+[worker] t1 lora_llm: 4767.3 tokens/s p99=439.7 ms steps=419

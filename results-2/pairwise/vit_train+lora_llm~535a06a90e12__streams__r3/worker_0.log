@@ -1,0 +1,2 @@
+[worker] t0 vit_train: 92.3 samples/s p99=433.8 ms steps=173
+[worker] t1 lora_llm: 2935.5 tokens/s p99=705.2 ms steps=86

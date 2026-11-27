@@ -1,0 +1,1 @@
+[worker] t0 bert_finetune: 128.0 samples/s p99=257.0 ms steps=240

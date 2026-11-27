@@ -1,0 +1,1 @@
+[worker] t0 bert_infer: 418.8 samples/s p99=46872.0 ms steps=9424

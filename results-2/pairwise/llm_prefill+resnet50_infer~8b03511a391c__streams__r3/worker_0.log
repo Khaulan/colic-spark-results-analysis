@@ -1,0 +1,2 @@
+[worker] t0 llm_prefill: 16588.8 tokens/s p99=250.9 ms steps=243
+[worker] t1 resnet50_infer: 151.1 samples/s p99=60.2 ms steps=1133

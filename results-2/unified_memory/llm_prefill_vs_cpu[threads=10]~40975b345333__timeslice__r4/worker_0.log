@@ -1,0 +1,1 @@
+[worker] t0 llm_prefill: 14336.0 tokens/s p99=288.6 ms steps=315

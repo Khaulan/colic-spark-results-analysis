@@ -1,0 +1,2 @@
+[worker] t0 resnet50_train: 186.7 samples/s p99=350.3 ms steps=175
+[worker] t1 llm_prefill: 10035.2 tokens/s p99=436.3 ms steps=147

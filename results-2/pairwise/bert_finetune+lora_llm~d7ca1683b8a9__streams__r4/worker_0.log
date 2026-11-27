@@ -1,0 +1,2 @@
+[worker] t0 bert_finetune: 106.1 samples/s p99=391.4 ms steps=199
+[worker] t1 lora_llm: 3379.2 tokens/s p99=609.0 ms steps=99

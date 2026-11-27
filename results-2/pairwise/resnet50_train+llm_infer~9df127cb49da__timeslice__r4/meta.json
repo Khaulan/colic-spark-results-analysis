@@ -1,0 +1,127 @@
+{
+  "run_id": "resnet50_train+llm_infer~9df127cb49da__timeslice__r4",
+  "scenario": "resnet50_train+llm_infer",
+  "group": "pairwise",
+  "mechanism": "timeslice",
+  "rep": 4,
+  "tasks": [
+    {
+      "workload": "resnet50_train",
+      "batch_size": 64,
+      "precision": "bf16",
+      "name": "resnet50_train",
+      "task_id": "t0"
+    },
+    {
+      "workload": "llm_infer",
+      "model": "tinyllama-1.1b",
+      "batch_size": 1,
+      "prompt_len": 128,
+      "max_new_tokens": 64,
+      "precision": "bf16",
+      "name": "llm_infer",
+      "task_id": "t1"
+    }
+  ],
+  "start": 1795085123.50376,
+  "fingerprint": "f74c873bb224e824f7035d2a6b394692f45c959db7a06a2298c7d939eab10953",
+  "run_cfg": {
+    "mode": "duration",
+    "duration": 60,
+    "warmup_iters": 10,
+    "seed": 4042,
+    "setup_timeout": 1800.0
+  },
+  "monitor": {
+    "interval": 0.1,
+    "dcgm": false
+  },
+  "implementation": {
+    "source": {
+      "colloc/__init__.py": "0dfbcc0e2c5e8ed585912866334475cbf7cf62829ebc71f28c6392a0a578eac5",
+      "colloc/analyze.py": "a862e04b55d9c46ca17f8d67bf077b18fc7dc6644ad865641b67d8a3145fa5fe",
+      "colloc/metrics.py": "e41228187799e54605159acc9924db58011fe02b80bbb9a3991cf10296fe16ed",
+      "colloc/monitor.py": "da7131167d0d336f67c5794007dc7e5836702f695310a6a207cf59a4220eced9",
+      "colloc/mps.py": "09c319de9f4d003e24e5da603c3245dd1858f3bc4feca7c4245bdc760e079c4c",
+      "colloc/preflight.py": "c09d65dc81a5e6b9b5cd0dcfa9709af436cab7790e07ef9b3d47e2c6d85f5c6d",
+      "colloc/runner.py": "dffa1019c476b99669a92b9371a330a858aac7d47920952a808c1f35a228fbd6",
+      "colloc/worker.py": "eff64fa72a2399e1cf150d92c4d66ff6923be543c0a49026e3b7d06c72bf8fdb",
+      "colloc/workloads.py": "ea859c92e6ec9e6bb473b078f554195c58837022b740cc31e721298a87757986",
+      "docker/Dockerfile": "8fa49c7399ebedb25b952147fff64a06c600fc260225090c1f2d416fe842f23c",
+      "requirements-container.txt": "4b7ae18c262108efecd9b145e754b57c88e7596d1a175f8589bb7189344b4312",
+      "requirements.txt": "884e8e58b979e9f28b28ab0a9cf704ecb4bbd7efb2cca91a3c19a139ad0cedec"
+    },
+    "python": "3.12.3 (main, Aug 14 2025, 17:47:21) [GCC 13.3.0]",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "transformers": "5.19.0",
+      "peft": "0.21.2",
+      "numpy": "2.5.2",
+      "nvidia-ml-py": "13.615.71",
+      "pandas": "3.0.6",
+      "matplotlib": "3.11.2",
+      "scipy": "1.18.1",
+      "PyYAML": "6.0.3",
+      "psutil": "7.2.2"
+    },
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": null,
+      "OMP_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null
+    }
+  },
+  "ok": true,
+  "commands": [
+    [
+      "/home/khmc/dgx-spark-collocation/.venv/bin/python",
+      "-m",
+      "colloc.worker",
+      "--out",
+      "/home/khmc/dgx-spark-collocation/results/pairwise/resnet50_train+llm_infer~9df127cb49da__timeslice__r4",
+      "--barrier",
+      "/home/khmc/dgx-spark-collocation/results/pairwise/resnet50_train+llm_infer~9df127cb49da__timeslice__r4/barrier",
+      "--cfg",
+      "{\"mode\": \"duration\", \"duration\": 60, \"warmup_iters\": 10, \"seed\": 4042, \"setup_timeout\": 1800.0}",
+      "--task",
+      "{\"workload\": \"resnet50_train\", \"batch_size\": 64, \"precision\": \"bf16\", \"name\": \"resnet50_train\", \"task_id\": \"t0\"}"
+    ],
+    [
+      "/home/khmc/dgx-spark-collocation/.venv/bin/python",
+      "-m",
+      "colloc.worker",
+      "--out",
+      "/home/khmc/dgx-spark-collocation/results/pairwise/resnet50_train+llm_infer~9df127cb49da__timeslice__r4",
+      "--barrier",
+      "/home/khmc/dgx-spark-collocation/results/pairwise/resnet50_train+llm_infer~9df127cb49da__timeslice__r4/barrier",
+      "--cfg",
+      "{\"mode\": \"duration\", \"duration\": 60, \"warmup_iters\": 10, \"seed\": 4042, \"setup_timeout\": 1800.0}",
+      "--task",
+      "{\"workload\": \"llm_infer\", \"model\": \"tinyllama-1.1b\", \"batch_size\": 1, \"prompt_len\": 128, \"max_new_tokens\": 64, \"precision\": \"bf16\", \"name\": \"llm_infer\", \"task_id\": \"t1\"}"
+    ]
+  ],
+  "t0": 1795085142.1130164,
+  "returncodes": [
+    0,
+    0
+  ],
+  "monitor_health": {
+    "healthy": true,
+    "degraded": true,
+    "errors": [],
+    "warnings": {
+      "nvmlDeviceGetMemoryInfo": "NVMLError_NotSupported: Not Supported",
+      "nvmlSystemGetProcessName": "NVMLError_NoData: No data"
+    },
+    "samples": 800,
+    "started": true,
+    "stop_requested": true,
+    "running": false,
+    "dcgm_requested": false,
+    "dcgm_enabled": false,
+    "dcgm_running": false,
+    "nvml_available": true
+  },
+  "end": 1795085203.5635464
+}

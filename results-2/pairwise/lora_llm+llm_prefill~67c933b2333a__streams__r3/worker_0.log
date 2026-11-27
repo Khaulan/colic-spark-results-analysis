@@ -1,0 +1,2 @@
+[worker] t0 lora_llm: 1774.9 tokens/s p99=1165.6 ms steps=52
+[worker] t1 llm_prefill: 12834.1 tokens/s p99=338.9 ms steps=188

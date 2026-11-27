@@ -1,0 +1,1 @@
+[worker] t1 llm_infer: 14.2 tokens/s p99=4296.5 ms steps=20

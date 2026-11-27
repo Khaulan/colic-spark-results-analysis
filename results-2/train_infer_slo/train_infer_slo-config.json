@@ -1,0 +1,175 @@
+{
+  "name": "train_infer_slo",
+  "workloads_file": "../workloads.yaml",
+  "output_dir": "results",
+  "repetitions": 5,
+  "seed": 11,
+  "cooldown_s": 20,
+  "mechanisms": [
+    "isolated",
+    "timeslice",
+    "mps",
+    "streams"
+  ],
+  "run": {
+    "mode": "duration",
+    "duration": 180,
+    "warmup_iters": 10
+  },
+  "monitor": {
+    "interval": 0.1,
+    "dcgm": false
+  },
+  "scenarios": [
+    {
+      "name": "resnet_infer_vs_resnet_train",
+      "group": "slo_resnet_vs_train",
+      "tasks": [
+        {
+          "use": "resnet50_infer",
+          "slo_ms": 50
+        },
+        "resnet50_train"
+      ],
+      "sweep": {
+        "field": "arrival_rate",
+        "task_index": 0,
+        "values": [
+          10,
+          25,
+          50,
+          75,
+          100
+        ]
+      }
+    },
+    {
+      "name": "llm_infer_vs_lora",
+      "group": "slo_llm_vs_lora",
+      "tasks": [
+        {
+          "use": "llm_infer_slo",
+          "slo_ms": 1000
+        },
+        "lora_llm"
+      ],
+      "sweep": {
+        "field": "arrival_rate",
+        "task_index": 0,
+        "values": [
+          0.4,
+          0.8,
+          1.2,
+          1.6
+        ]
+      }
+    },
+    {
+      "name": "bert_infer_vs_bert_finetune",
+      "group": "slo_bert_vs_finetune",
+      "tasks": [
+        {
+          "use": "bert_infer",
+          "slo_ms": 50
+        },
+        "bert_finetune"
+      ],
+      "sweep": {
+        "field": "arrival_rate",
+        "task_index": 0,
+        "values": [
+          20,
+          40,
+          70,
+          100
+        ]
+      }
+    }
+  ],
+  "workloads": {
+    "resnet50_train": {
+      "workload": "resnet50_train",
+      "batch_size": 64,
+      "precision": "bf16"
+    },
+    "mobilenet_train": {
+      "workload": "mobilenet_train",
+      "batch_size": 64,
+      "precision": "bf16"
+    },
+    "vit_train": {
+      "workload": "vit_train",
+      "batch_size": 32,
+      "precision": "bf16"
+    },
+    "resnet50_infer": {
+      "workload": "resnet50_infer",
+      "batch_size": 8,
+      "precision": "bf16"
+    },
+    "bert_finetune": {
+      "workload": "bert_finetune",
+      "batch_size": 32,
+      "seq_len": 128,
+      "precision": "bf16"
+    },
+    "bert_infer": {
+      "workload": "bert_infer",
+      "batch_size": 8,
+      "seq_len": 128,
+      "precision": "bf16"
+    },
+    "llm_infer": {
+      "workload": "llm_infer",
+      "model": "tinyllama-1.1b",
+      "batch_size": 1,
+      "prompt_len": 128,
+      "max_new_tokens": 64,
+      "precision": "bf16"
+    },
+    "llm_infer_b8": {
+      "workload": "llm_infer",
+      "model": "tinyllama-1.1b",
+      "batch_size": 8,
+      "prompt_len": 128,
+      "max_new_tokens": 64,
+      "precision": "bf16"
+    },
+    "llm_prefill": {
+      "workload": "llm_prefill",
+      "model": "tinyllama-1.1b",
+      "batch_size": 4,
+      "prompt_len": 1024,
+      "precision": "bf16"
+    },
+    "lora_llm": {
+      "workload": "lora_llm",
+      "model": "tinyllama-1.1b",
+      "batch_size": 4,
+      "seq_len": 512,
+      "precision": "bf16"
+    },
+    "llm_infer_slo": {
+      "workload": "llm_infer",
+      "model": "tinyllama-1.1b",
+      "batch_size": 1,
+      "prompt_len": 128,
+      "max_new_tokens": 32,
+      "precision": "bf16"
+    },
+    "llama3b_infer": {
+      "workload": "llm_infer",
+      "model": "llama-3b",
+      "batch_size": 1,
+      "prompt_len": 128,
+      "max_new_tokens": 64,
+      "precision": "bf16"
+    },
+    "cpu_stress": {
+      "workload": "cpu_membw_stress",
+      "threads": 8,
+      "array_gb": 1.0,
+      "save_steps": false
+    }
+  }
+}

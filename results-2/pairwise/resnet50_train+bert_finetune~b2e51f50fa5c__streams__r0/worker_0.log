@@ -1,0 +1,2 @@
+[worker] t0 resnet50_train: 238.9 samples/s p99=276.6 ms steps=224
+[worker] t1 bert_finetune: 106.7 samples/s p99=320.0 ms steps=200

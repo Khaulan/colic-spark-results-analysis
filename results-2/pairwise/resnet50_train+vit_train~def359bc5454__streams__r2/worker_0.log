@@ -1,0 +1,2 @@
+[worker] t0 resnet50_train: 218.7 samples/s p99=299.8 ms steps=205
+[worker] t1 vit_train: 89.6 samples/s p99=388.4 ms steps=168

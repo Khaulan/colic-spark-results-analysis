@@ -1,0 +1,2 @@
+[worker] t0 vit_train: 95.5 samples/s p99=337.2 ms steps=179
+[worker] t1 vit_train: 95.5 samples/s p99=338.2 ms steps=179

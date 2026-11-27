@@ -1,0 +1,2 @@
+[worker] t0 vit_train: 108.8 samples/s p99=319.9 ms steps=204
+[worker] t1 bert_finetune: 110.9 samples/s p99=293.2 ms steps=208

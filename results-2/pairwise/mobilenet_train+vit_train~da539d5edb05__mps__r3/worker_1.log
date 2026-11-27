@@ -1,0 +1,1 @@
+[worker] t1 vit_train: 128.0 samples/s p99=268.6 ms steps=240

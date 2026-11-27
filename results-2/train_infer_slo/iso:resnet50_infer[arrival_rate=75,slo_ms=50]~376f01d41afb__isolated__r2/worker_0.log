@@ -1,0 +1,1 @@
+[worker] t0 resnet50_infer: 616.0 samples/s p99=25.2 ms steps=13861

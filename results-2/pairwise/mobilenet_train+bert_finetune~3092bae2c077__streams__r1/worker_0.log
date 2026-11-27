@@ -1,0 +1,2 @@
+[worker] t0 mobilenet_train: 400.0 samples/s p99=172.4 ms steps=375
+[worker] t1 bert_finetune: 160.5 samples/s p99=216.9 ms steps=301

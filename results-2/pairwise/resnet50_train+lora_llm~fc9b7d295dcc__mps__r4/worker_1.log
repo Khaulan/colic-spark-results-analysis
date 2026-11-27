@@ -1,0 +1,1 @@
+[worker] t1 lora_llm: 2048.0 tokens/s p99=1017.7 ms steps=60

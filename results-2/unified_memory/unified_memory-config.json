@@ -1,0 +1,294 @@
+{
+  "name": "unified_memory",
+  "workloads_file": "../workloads.yaml",
+  "output_dir": "results",
+  "repetitions": 5,
+  "seed": 13,
+  "cooldown_s": 20,
+  "mechanisms": [
+    "isolated",
+    "timeslice"
+  ],
+  "run": {
+    "mode": "duration",
+    "duration": 90,
+    "warmup_iters": 20
+  },
+  "monitor": {
+    "interval": 0.1,
+    "dcgm": false
+  },
+  "scenarios": [
+    {
+      "name": "llm_infer_vs_cpu",
+      "group": "um_llm_vs_cpu",
+      "tasks": [
+        {
+          "use": "llm_infer",
+          "cpu_affinity": [
+            0,
+            1
+          ]
+        },
+        {
+          "use": "cpu_stress",
+          "cpu_affinity": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      ],
+      "sweep": {
+        "field": "threads",
+        "task_index": 1,
+        "values": [
+          2,
+          4,
+          10,
+          16,
+          18
+        ]
+      }
+    },
+    {
+      "name": "llm_prefill_vs_cpu",
+      "group": "um_prefill_vs_cpu",
+      "tasks": [
+        {
+          "use": "llm_prefill",
+          "cpu_affinity": [
+            0,
+            1
+          ]
+        },
+        {
+          "use": "cpu_stress",
+          "cpu_affinity": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      ],
+      "sweep": {
+        "field": "threads",
+        "task_index": 1,
+        "values": [
+          2,
+          4,
+          10,
+          16,
+          18
+        ]
+      }
+    },
+    {
+      "name": "resnet_train_vs_cpu",
+      "group": "um_resnet_vs_cpu",
+      "tasks": [
+        {
+          "use": "resnet50_train",
+          "cpu_affinity": [
+            0,
+            1
+          ]
+        },
+        {
+          "use": "cpu_stress",
+          "cpu_affinity": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      ],
+      "sweep": {
+        "field": "threads",
+        "task_index": 1,
+        "values": [
+          2,
+          4,
+          10,
+          16,
+          18
+        ]
+      }
+    },
+    {
+      "name": "resnet_synth_pair",
+      "group": "um_realdata",
+      "tasks": [
+        "resnet50_train",
+        "mobilenet_train"
+      ]
+    },
+    {
+      "name": "resnet_realdata_pair",
+      "group": "um_realdata",
+      "tasks": [
+        {
+          "use": "resnet50_train",
+          "data": "real_cpu",
+          "num_workers": 4
+        },
+        {
+          "use": "mobilenet_train",
+          "data": "real_cpu",
+          "num_workers": 4
+        }
+      ]
+    },
+    {
+      "name": "resnet_synth_vs_llm",
+      "group": "um_realdata",
+      "tasks": [
+        "resnet50_train",
+        "llm_infer"
+      ]
+    },
+    {
+      "name": "resnet_realdata_vs_llm",
+      "group": "um_realdata",
+      "tasks": [
+        {
+          "use": "resnet50_train",
+          "data": "real_cpu",
+          "num_workers": 4
+        },
+        "llm_infer"
+      ]
+    }
+  ],
+  "workloads": {
+    "resnet50_train": {
+      "workload": "resnet50_train",
+      "batch_size": 64,
+      "precision": "bf16"
+    },
+    "mobilenet_train": {
+      "workload": "mobilenet_train",
+      "batch_size": 64,
+      "precision": "bf16"
+    },
+    "vit_train": {
+      "workload": "vit_train",
+      "batch_size": 32,
+      "precision": "bf16"
+    },
+    "resnet50_infer": {
+      "workload": "resnet50_infer",
+      "batch_size": 8,
+      "precision": "bf16"
+    },
+    "bert_finetune": {
+      "workload": "bert_finetune",
+      "batch_size": 32,
+      "seq_len": 128,
+      "precision": "bf16"
+    },
+    "bert_infer": {
+      "workload": "bert_infer",
+      "batch_size": 8,
+      "seq_len": 128,
+      "precision": "bf16"
+    },
+    "llm_infer": {
+      "workload": "llm_infer",
+      "model": "tinyllama-1.1b",
+      "batch_size": 1,
+      "prompt_len": 128,
+      "max_new_tokens": 64,
+      "precision": "bf16"
+    },
+    "llm_infer_b8": {
+      "workload": "llm_infer",
+      "model": "tinyllama-1.1b",
+      "batch_size": 8,
+      "prompt_len": 128,
+      "max_new_tokens": 64,
+      "precision": "bf16"
+    },
+    "llm_prefill": {
+      "workload": "llm_prefill",
+      "model": "tinyllama-1.1b",
+      "batch_size": 4,
+      "prompt_len": 1024,
+      "precision": "bf16"
+    },
+    "lora_llm": {
+      "workload": "lora_llm",
+      "model": "tinyllama-1.1b",
+      "batch_size": 4,
+      "seq_len": 512,
+      "precision": "bf16"
+    },
+    "llm_infer_slo": {
+      "workload": "llm_infer",
+      "model": "tinyllama-1.1b",
+      "batch_size": 1,
+      "prompt_len": 128,
+      "max_new_tokens": 32,
+      "precision": "bf16"
+    },
+    "llama3b_infer": {
+      "workload": "llm_infer",
+      "model": "llama-3b",
+      "batch_size": 1,
+      "prompt_len": 128,
+      "max_new_tokens": 64,
+      "precision": "bf16"
+    },
+    "cpu_stress": {
+      "workload": "cpu_membw_stress",
+      "threads": 8,
+      "array_gb": 1.0,
+      "save_steps": false
+    }
+  }
+}

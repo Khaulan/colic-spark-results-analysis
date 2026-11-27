@@ -1,0 +1,262 @@
+{
+  "started": 1795181935.1461105,
+  "config": {
+    "name": "mps_provisioning",
+    "workloads_file": "../workloads.yaml",
+    "output_dir": "results",
+    "repetitions": 5,
+    "seed": 5,
+    "cooldown_s": 20,
+    "mechanisms": [
+      "isolated",
+      "mps"
+    ],
+    "run": {
+      "mode": "duration",
+      "duration": 90,
+      "warmup_iters": 20
+    },
+    "monitor": {
+      "interval": 0.1,
+      "dcgm": false
+    },
+    "scenarios": [
+      {
+        "name": "train_pct",
+        "group": "mps_pct_resnet",
+        "tasks": [
+          "resnet50_train",
+          {
+            "use": "resnet50_infer",
+            "arrival_rate": 50,
+            "slo_ms": 50
+          }
+        ],
+        "sweep": {
+          "field": "mps_thread_pct",
+          "task_index": 0,
+          "values": [
+            20,
+            40,
+            60,
+            80,
+            100
+          ]
+        }
+      },
+      {
+        "name": "train_pct_timeslice",
+        "group": "mps_pct_resnet",
+        "tasks": [
+          "resnet50_train",
+          {
+            "use": "resnet50_infer",
+            "arrival_rate": 50,
+            "slo_ms": 50
+          }
+        ],
+        "mechanisms": [
+          "timeslice"
+        ]
+      },
+      {
+        "name": "lora_pct",
+        "group": "mps_pct_llm",
+        "tasks": [
+          "lora_llm",
+          "llm_infer"
+        ],
+        "sweep": {
+          "field": "mps_thread_pct",
+          "task_index": 0,
+          "values": [
+            20,
+            40,
+            60,
+            80,
+            100
+          ]
+        }
+      },
+      {
+        "name": "lora_pct_timeslice",
+        "group": "mps_pct_llm",
+        "tasks": [
+          "lora_llm",
+          "llm_infer"
+        ],
+        "mechanisms": [
+          "timeslice"
+        ]
+      }
+    ],
+    "workloads": {
+      "resnet50_train": {
+        "workload": "resnet50_train",
+        "batch_size": 64,
+        "precision": "bf16"
+      },
+      "mobilenet_train": {
+        "workload": "mobilenet_train",
+        "batch_size": 64,
+        "precision": "bf16"
+      },
+      "vit_train": {
+        "workload": "vit_train",
+        "batch_size": 32,
+        "precision": "bf16"
+      },
+      "resnet50_infer": {
+        "workload": "resnet50_infer",
+        "batch_size": 8,
+        "precision": "bf16"
+      },
+      "bert_finetune": {
+        "workload": "bert_finetune",
+        "batch_size": 32,
+        "seq_len": 128,
+        "precision": "bf16"
+      },
+      "bert_infer": {
+        "workload": "bert_infer",
+        "batch_size": 8,
+        "seq_len": 128,
+        "precision": "bf16"
+      },
+      "llm_infer": {
+        "workload": "llm_infer",
+        "model": "tinyllama-1.1b",
+        "batch_size": 1,
+        "prompt_len": 128,
+        "max_new_tokens": 64,
+        "precision": "bf16"
+      },
+      "llm_infer_b8": {
+        "workload": "llm_infer",
+        "model": "tinyllama-1.1b",
+        "batch_size": 8,
+        "prompt_len": 128,
+        "max_new_tokens": 64,
+        "precision": "bf16"
+      },
+      "llm_prefill": {
+        "workload": "llm_prefill",
+        "model": "tinyllama-1.1b",
+        "batch_size": 4,
+        "prompt_len": 1024,
+        "precision": "bf16"
+      },
+      "lora_llm": {
+        "workload": "lora_llm",
+        "model": "tinyllama-1.1b",
+        "batch_size": 4,
+        "seq_len": 512,
+        "precision": "bf16"
+      },
+      "llm_infer_slo": {
+        "workload": "llm_infer",
+        "model": "tinyllama-1.1b",
+        "batch_size": 1,
+        "prompt_len": 128,
+        "max_new_tokens": 32,
+        "precision": "bf16"
+      },
+      "llama3b_infer": {
+        "workload": "llm_infer",
+        "model": "llama-3b",
+        "batch_size": 1,
+        "prompt_len": 128,
+        "max_new_tokens": 64,
+        "precision": "bf16"
+      },
+      "cpu_stress": {
+        "workload": "cpu_membw_stress",
+        "threads": 8,
+        "array_gb": 1.0,
+        "save_steps": false
+      }
+    }
+  },
+  "run_ids": [
+    "iso:lora_llm~031724409cd9__isolated__r0",
+    "iso:llm_infer~2429f922b56f__isolated__r0",
+    "train_pct[mps_thread_pct=20]~87f48427dd8b__mps__r0",
+    "lora_pct[mps_thread_pct=80]~46cbd7e210d6__mps__r0",
+    "train_pct_timeslice~9548f9278e0c__timeslice__r0",
+    "iso:resnet50_infer[arrival_rate=50,slo_ms=50]~a5322f9994ca__isolated__r0",
+    "train_pct[mps_thread_pct=60]~8e720e1030b8__mps__r0",
+    "train_pct[mps_thread_pct=80]~82aa988caccc__mps__r0",
+    "iso:resnet50_train~09efbea04a9f__isolated__r0",
+    "lora_pct_timeslice~528888ff4ddf__timeslice__r0",
+    "lora_pct[mps_thread_pct=20]~a0383c165312__mps__r0",
+    "lora_pct[mps_thread_pct=100]~60b357650003__mps__r0",
+    "lora_pct[mps_thread_pct=60]~b776e8dd73d5__mps__r0",
+    "train_pct[mps_thread_pct=40]~2b7130507d33__mps__r0",
+    "lora_pct[mps_thread_pct=40]~90625cd69e77__mps__r0",
+    "train_pct[mps_thread_pct=100]~431bf2d56009__mps__r0",
+    "train_pct[mps_thread_pct=20]~87f48427dd8b__mps__r1",
+    "lora_pct[mps_thread_pct=60]~b776e8dd73d5__mps__r1",
+    "train_pct[mps_thread_pct=80]~82aa988caccc__mps__r1",
+    "iso:lora_llm~031724409cd9__isolated__r1",
+    "lora_pct[mps_thread_pct=40]~90625cd69e77__mps__r1",
+    "lora_pct[mps_thread_pct=20]~a0383c165312__mps__r1",
+    "train_pct[mps_thread_pct=40]~2b7130507d33__mps__r1",
+    "iso:resnet50_train~09efbea04a9f__isolated__r1",
+    "lora_pct[mps_thread_pct=100]~60b357650003__mps__r1",
+    "train_pct_timeslice~9548f9278e0c__timeslice__r1",
+    "iso:resnet50_infer[arrival_rate=50,slo_ms=50]~a5322f9994ca__isolated__r1",
+    "train_pct[mps_thread_pct=100]~431bf2d56009__mps__r1",
+    "train_pct[mps_thread_pct=60]~8e720e1030b8__mps__r1",
+    "iso:llm_infer~2429f922b56f__isolated__r1",
+    "lora_pct[mps_thread_pct=80]~46cbd7e210d6__mps__r1",
+    "lora_pct_timeslice~528888ff4ddf__timeslice__r1",
+    "iso:llm_infer~2429f922b56f__isolated__r2",
+    "train_pct[mps_thread_pct=100]~431bf2d56009__mps__r2",
+    "train_pct[mps_thread_pct=20]~87f48427dd8b__mps__r2",
+    "train_pct[mps_thread_pct=60]~8e720e1030b8__mps__r2",
+    "lora_pct_timeslice~528888ff4ddf__timeslice__r2",
+    "iso:resnet50_train~09efbea04a9f__isolated__r2",
+    "lora_pct[mps_thread_pct=80]~46cbd7e210d6__mps__r2",
+    "lora_pct[mps_thread_pct=40]~90625cd69e77__mps__r2",
+    "train_pct[mps_thread_pct=80]~82aa988caccc__mps__r2",
+    "lora_pct[mps_thread_pct=20]~a0383c165312__mps__r2",
+    "train_pct_timeslice~9548f9278e0c__timeslice__r2",
+    "iso:lora_llm~031724409cd9__isolated__r2",
+    "iso:resnet50_infer[arrival_rate=50,slo_ms=50]~a5322f9994ca__isolated__r2",
+    "lora_pct[mps_thread_pct=100]~60b357650003__mps__r2",
+    "lora_pct[mps_thread_pct=60]~b776e8dd73d5__mps__r2",
+    "train_pct[mps_thread_pct=40]~2b7130507d33__mps__r2",
+    "train_pct[mps_thread_pct=60]~8e720e1030b8__mps__r3",
+    "lora_pct[mps_thread_pct=100]~60b357650003__mps__r3",
+    "iso:resnet50_infer[arrival_rate=50,slo_ms=50]~a5322f9994ca__isolated__r3",
+    "lora_pct[mps_thread_pct=80]~46cbd7e210d6__mps__r3",
+    "iso:resnet50_train~09efbea04a9f__isolated__r3",
+    "lora_pct[mps_thread_pct=40]~90625cd69e77__mps__r3",
+    "train_pct[mps_thread_pct=80]~82aa988caccc__mps__r3",
+    "train_pct_timeslice~9548f9278e0c__timeslice__r3",
+    "iso:lora_llm~031724409cd9__isolated__r3",
+    "lora_pct[mps_thread_pct=60]~b776e8dd73d5__mps__r3",
+    "lora_pct[mps_thread_pct=20]~a0383c165312__mps__r3",
+    "train_pct[mps_thread_pct=100]~431bf2d56009__mps__r3",
+    "iso:llm_infer~2429f922b56f__isolated__r3",
+    "lora_pct_timeslice~528888ff4ddf__timeslice__r3",
+    "train_pct[mps_thread_pct=20]~87f48427dd8b__mps__r3",
+    "train_pct[mps_thread_pct=40]~2b7130507d33__mps__r3",
+    "train_pct[mps_thread_pct=60]~8e720e1030b8__mps__r4",
+    "iso:llm_infer~2429f922b56f__isolated__r4",
+    "lora_pct[mps_thread_pct=80]~46cbd7e210d6__mps__r4",
+    "lora_pct[mps_thread_pct=40]~90625cd69e77__mps__r4",
+    "train_pct[mps_thread_pct=80]~82aa988caccc__mps__r4",
+    "iso:lora_llm~031724409cd9__isolated__r4",
+    "train_pct[mps_thread_pct=100]~431bf2d56009__mps__r4",
+    "lora_pct[mps_thread_pct=60]~b776e8dd73d5__mps__r4",
+    "iso:resnet50_train~09efbea04a9f__isolated__r4",
+    "lora_pct[mps_thread_pct=20]~a0383c165312__mps__r4",
+    "train_pct_timeslice~9548f9278e0c__timeslice__r4",
+    "lora_pct[mps_thread_pct=100]~60b357650003__mps__r4",
+    "train_pct[mps_thread_pct=40]~2b7130507d33__mps__r4",
+    "iso:resnet50_infer[arrival_rate=50,slo_ms=50]~a5322f9994ca__isolated__r4",
+    "lora_pct_timeslice~528888ff4ddf__timeslice__r4",
+    "train_pct[mps_thread_pct=20]~87f48427dd8b__mps__r4"
+  ]
+}

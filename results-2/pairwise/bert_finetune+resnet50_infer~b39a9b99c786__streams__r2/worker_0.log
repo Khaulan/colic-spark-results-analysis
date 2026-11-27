@@ -1,0 +1,2 @@
+[worker] t0 bert_finetune: 215.5 samples/s p99=151.1 ms steps=404
+[worker] t1 resnet50_infer: 249.6 samples/s p99=63.7 ms steps=1872

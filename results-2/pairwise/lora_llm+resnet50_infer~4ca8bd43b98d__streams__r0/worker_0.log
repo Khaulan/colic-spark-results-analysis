@@ -1,0 +1,2 @@
+[worker] t0 lora_llm: 4573.9 tokens/s p99=451.3 ms steps=134
+[worker] t1 resnet50_infer: 306.4 samples/s p99=43.4 ms steps=2298

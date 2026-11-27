@@ -1,0 +1,171 @@
+=== date
+2026-11-18T21:34:28+01:00
+=== uname
+Linux spark-c183 6.11.0-1016-nvidia #16-Ubuntu SMP PREEMPT_DYNAMIC Sun Sep 21 16:52:46 UTC 2025 aarch64 aarch64 aarch64 GNU/Linux
+=== os
+PRETTY_NAME="Ubuntu 24.04.3 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.3 LTS (Noble Numbat)"
+=== cpu
+Architecture:                         aarch64
+CPU op-mode(s):                       64-bit
+Byte Order:                           Little Endian
+CPU(s):                               20
+On-line CPU(s) list:                  0-19
+Vendor ID:                            ARM
+Model name:                           Cortex-X925
+Model:                                1
+Thread(s) per core:                   1
+Core(s) per socket:                   10
+Socket(s):                            1
+Stepping:                             r0p1
+CPU(s) scaling MHz:                   91%
+CPU max MHz:                          4004.0000
+CPU min MHz:                          1378.0000
+BogoMIPS:                             2000.00
+Flags:                                fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 svesm4 flagm2 frint svei8mm svebf16 i8mm bf16 dgh bti ecv afp wfxt
+Model name:                           Cortex-A725
+Model:                                1
+Thread(s) per core:                   1
+Core(s) per socket:                   10
+Socket(s):                            1
+Stepping:                             r0p1
+CPU(s) scaling MHz:                   101%
+CPU max MHz:                          2860.0000
+=== memory
+               total        used        free      shared  buff/cache   available
+Mem:             119           4          72           0          44         114
+Swap:             15           0          15
+=== nvidia-smi
+Wed Nov 18 21:34:28 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.95.05              Driver Version: 580.95.05      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GB10                    On  |   0000000F:01:00.0 Off |                  N/A |
+| N/A   29C    P8              4W /  N/A  | Not Supported          |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A          838782      G   /usr/lib/xorg/Xorg                       18MiB |
+|    0   N/A  N/A          838859      G   /usr/bin/gnome-shell                      6MiB |
++-----------------------------------------------------------------------------------------+
+=== nvidia-smi -q (clocks/power)
+
+==============NVSMI LOG==============
+
+Timestamp                                 : Wed Nov 18 21:34:28 2026
+Driver Version                            : 580.95.05
+CUDA Version                              : 13.0
+
+Attached GPUs                             : 1
+GPU 0000000F:01:00.0
+    Performance State                     : P8
+    Clocks Event Reasons
+        Idle                              : Not Active
+        Applications Clocks Setting       : Not Active
+        SW Power Cap                      : Not Active
+        HW Slowdown                       : Not Active
+            HW Thermal Slowdown           : Not Active
+            HW Power Brake Slowdown       : Not Active
+        Sync Boost                        : Not Active
+        SW Thermal Slowdown               : Not Active
+        Display Clock Setting             : Not Active
+    Clocks Event Reasons Counters
+        SW Power Capping                  : 4618014086273 us
+        Sync Boost                        : 0 us
+        SW Thermal Slowdown               : 0 us
+        HW Thermal Slowdown               : 0 us
+        HW Power Braking                  : 0 us
+    Sparse Operation Mode                 : N/A
+    GPU Power Readings
+        Average Power Draw                : 4.42 W
+        Instantaneous Power Draw          : 4.43 W
+        Current Power Limit               : N/A
+        Requested Power Limit             : N/A
+        Default Power Limit               : N/A
+        Min Power Limit                   : N/A
+        Max Power Limit                   : N/A
+    Power Samples
+        Duration                          : Not Found
+        Number of Samples                 : Not Found
+        Max                               : Not Found
+        Min                               : Not Found
+        Avg                               : Not Found
+    GPU Memory Power Readings 
+        Average Power Draw                : N/A
+        Instantaneous Power Draw          : N/A
+    Module Power Readings
+        Average Power Draw                : N/A
+        Instantaneous Power Draw          : N/A
+        Current Power Limit               : N/A
+        Requested Power Limit             : N/A
+        Default Power Limit               : N/A
+        Min Power Limit                   : N/A
+        Max Power Limit                   : N/A
+    Clocks
+        Graphics                          : 208 MHz
+        SM                                : 208 MHz
+        Memory                            : N/A
+        Video                             : 598 MHz
+    Applications Clocks
+        Graphics                          : 2418 MHz
+        Memory                            : N/A
+    Default Applications Clocks
+        Graphics                          : 2418 MHz
+        Memory                            : N/A
+    Deferred Clocks
+        Memory                            : N/A
+    Max Clocks
+        Graphics                          : 3003 MHz
+        SM                                : 3003 MHz
+        Memory                            : N/A
+        Video                             : 3003 MHz
+    Max Customer Boost Clocks
+        Graphics                          : N/A
+    SM Clock Samples
+        Duration                          : N/A
+        Number of Samples                 : N/A
+        Max                               : N/A
+        Min                               : N/A
+        Avg                               : N/A
+    Memory Clock Samples
+        Duration                          : N/A
+=== compute apps
+pid, process_name, used_gpu_memory [MiB]
+=== MPS binary
+/usr/bin/nvidia-cuda-mps-control
+=== DCGM
+/usr/bin/dcgmi
+1 GPU found (Active).
++--------+----------------------------------------------------------------------+
+| GPU ID | Device Information                                                   |
++--------+----------------------------------------------------------------------+
+| 0      | Name: NVIDIA GB10                                                    |
+|        | PCI Bus ID: 0000000F:01:00.0                                         |
+|        | Device UUID: GPU-494f2d5a-3032-1e4b-a362-3b34de5134fc                |
++--------+----------------------------------------------------------------------+
+0 NvSwitches found.
++-----------+
+=== docker
+Docker version 28.3.3, build 980b856
+=== python/torch
+python 3.12.3
+torch 2.14.1+cu130 cuda 13.0 available True
+device NVIDIA GB10 cc (12, 1)
+arch list ['sm_80', 'sm_90', 'sm_100', 'sm_110', 'sm_120']
+bf16 GEMM sanity: 25.6 TFLOP/s
+transformers 5.19.0
+peft 0.21.2
+pynvml ok
+pandas 3.0.6
+yaml 6.0.3

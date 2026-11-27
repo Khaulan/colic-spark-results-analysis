@@ -1,0 +1,2 @@
+[worker] t0 resnet50_train: 284.8 samples/s p99=238.1 ms steps=267
+[worker] t1 mobilenet_train: 322.1 samples/s p99=212.0 ms steps=302

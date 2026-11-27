@@ -1,0 +1,459 @@
+{
+  "started": 1795192434.1419673,
+  "config": {
+    "name": "unified_memory",
+    "workloads_file": "../workloads.yaml",
+    "output_dir": "results",
+    "repetitions": 5,
+    "seed": 13,
+    "cooldown_s": 20,
+    "mechanisms": [
+      "isolated",
+      "timeslice"
+    ],
+    "run": {
+      "mode": "duration",
+      "duration": 90,
+      "warmup_iters": 20
+    },
+    "monitor": {
+      "interval": 0.1,
+      "dcgm": false
+    },
+    "scenarios": [
+      {
+        "name": "llm_infer_vs_cpu",
+        "group": "um_llm_vs_cpu",
+        "tasks": [
+          {
+            "use": "llm_infer",
+            "cpu_affinity": [
+              0,
+              1
+            ]
+          },
+          {
+            "use": "cpu_stress",
+            "cpu_affinity": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          }
+        ],
+        "sweep": {
+          "field": "threads",
+          "task_index": 1,
+          "values": [
+            2,
+            4,
+            10,
+            16,
+            18
+          ]
+        }
+      },
+      {
+        "name": "llm_prefill_vs_cpu",
+        "group": "um_prefill_vs_cpu",
+        "tasks": [
+          {
+            "use": "llm_prefill",
+            "cpu_affinity": [
+              0,
+              1
+            ]
+          },
+          {
+            "use": "cpu_stress",
+            "cpu_affinity": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          }
+        ],
+        "sweep": {
+          "field": "threads",
+          "task_index": 1,
+          "values": [
+            2,
+            4,
+            10,
+            16,
+            18
+          ]
+        }
+      },
+      {
+        "name": "resnet_train_vs_cpu",
+        "group": "um_resnet_vs_cpu",
+        "tasks": [
+          {
+            "use": "resnet50_train",
+            "cpu_affinity": [
+              0,
+              1
+            ]
+          },
+          {
+            "use": "cpu_stress",
+            "cpu_affinity": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          }
+        ],
+        "sweep": {
+          "field": "threads",
+          "task_index": 1,
+          "values": [
+            2,
+            4,
+            10,
+            16,
+            18
+          ]
+        }
+      },
+      {
+        "name": "resnet_synth_pair",
+        "group": "um_realdata",
+        "tasks": [
+          "resnet50_train",
+          "mobilenet_train"
+        ]
+      },
+      {
+        "name": "resnet_realdata_pair",
+        "group": "um_realdata",
+        "tasks": [
+          {
+            "use": "resnet50_train",
+            "data": "real_cpu",
+            "num_workers": 4
+          },
+          {
+            "use": "mobilenet_train",
+            "data": "real_cpu",
+            "num_workers": 4
+          }
+        ]
+      },
+      {
+        "name": "resnet_synth_vs_llm",
+        "group": "um_realdata",
+        "tasks": [
+          "resnet50_train",
+          "llm_infer"
+        ]
+      },
+      {
+        "name": "resnet_realdata_vs_llm",
+        "group": "um_realdata",
+        "tasks": [
+          {
+            "use": "resnet50_train",
+            "data": "real_cpu",
+            "num_workers": 4
+          },
+          "llm_infer"
+        ]
+      }
+    ],
+    "workloads": {
+      "resnet50_train": {
+        "workload": "resnet50_train",
+        "batch_size": 64,
+        "precision": "bf16"
+      },
+      "mobilenet_train": {
+        "workload": "mobilenet_train",
+        "batch_size": 64,
+        "precision": "bf16"
+      },
+      "vit_train": {
+        "workload": "vit_train",
+        "batch_size": 32,
+        "precision": "bf16"
+      },
+      "resnet50_infer": {
+        "workload": "resnet50_infer",
+        "batch_size": 8,
+        "precision": "bf16"
+      },
+      "bert_finetune": {
+        "workload": "bert_finetune",
+        "batch_size": 32,
+        "seq_len": 128,
+        "precision": "bf16"
+      },
+      "bert_infer": {
+        "workload": "bert_infer",
+        "batch_size": 8,
+        "seq_len": 128,
+        "precision": "bf16"
+      },
+      "llm_infer": {
+        "workload": "llm_infer",
+        "model": "tinyllama-1.1b",
+        "batch_size": 1,
+        "prompt_len": 128,
+        "max_new_tokens": 64,
+        "precision": "bf16"
+      },
+      "llm_infer_b8": {
+        "workload": "llm_infer",
+        "model": "tinyllama-1.1b",
+        "batch_size": 8,
+        "prompt_len": 128,
+        "max_new_tokens": 64,
+        "precision": "bf16"
+      },
+      "llm_prefill": {
+        "workload": "llm_prefill",
+        "model": "tinyllama-1.1b",
+        "batch_size": 4,
+        "prompt_len": 1024,
+        "precision": "bf16"
+      },
+      "lora_llm": {
+        "workload": "lora_llm",
+        "model": "tinyllama-1.1b",
+        "batch_size": 4,
+        "seq_len": 512,
+        "precision": "bf16"
+      },
+      "llm_infer_slo": {
+        "workload": "llm_infer",
+        "model": "tinyllama-1.1b",
+        "batch_size": 1,
+        "prompt_len": 128,
+        "max_new_tokens": 32,
+        "precision": "bf16"
+      },
+      "llama3b_infer": {
+        "workload": "llm_infer",
+        "model": "llama-3b",
+        "batch_size": 1,
+        "prompt_len": 128,
+        "max_new_tokens": 64,
+        "precision": "bf16"
+      },
+      "cpu_stress": {
+        "workload": "cpu_membw_stress",
+        "threads": 8,
+        "array_gb": 1.0,
+        "save_steps": false
+      }
+    }
+  },
+  "run_ids": [
+    "llm_prefill_vs_cpu[threads=4]~4f2425c41503__timeslice__r0",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=2]~889f367fd865__isolated__r0",
+    "llm_infer_vs_cpu[threads=2]~416ea294add3__timeslice__r0",
+    "iso:resnet50_train~10772f5b18f8__isolated__r0",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=10]~cb60efe548eb__isolated__r0",
+    "resnet_train_vs_cpu[threads=2]~ac115af918e5__timeslice__r0",
+    "iso:mobilenet_train[data=real_cpu,num_workers=4]~4c5a469dabdd__isolated__r0",
+    "iso:llm_infer~2429f922b56f__isolated__r0",
+    "llm_prefill_vs_cpu[threads=2]~00ce5a22d9b3__timeslice__r0",
+    "llm_infer_vs_cpu[threads=4]~7f4c166e03b6__timeslice__r0",
+    "llm_infer_vs_cpu[threads=10]~eb4f25251258__timeslice__r0",
+    "iso:resnet50_train[data=real_cpu,num_workers=4]~b0c0f76d5122__isolated__r0",
+    "llm_infer_vs_cpu[threads=18]~c48d129e4e71__timeslice__r0",
+    "resnet_realdata_vs_llm~39fcc2a77ade__timeslice__r0",
+    "iso:llm_infer[cpu_affinity=[0,1]]~d4a810d06799__isolated__r0",
+    "resnet_synth_vs_llm~343622231e4a__timeslice__r0",
+    "iso:llm_prefill[cpu_affinity=[0,1]]~3f3c92b2914d__isolated__r0",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=4]~630048bb88a5__isolated__r0",
+    "llm_prefill_vs_cpu[threads=18]~b9c424cba90a__timeslice__r0",
+    "resnet_train_vs_cpu[threads=16]~f98761828ff4__timeslice__r0",
+    "resnet_train_vs_cpu[threads=18]~029c16a30ab5__timeslice__r0",
+    "resnet_train_vs_cpu[threads=4]~5e3f09e8ea4d__timeslice__r0",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=16]~bd0ac1ac7ca4__isolated__r0",
+    "resnet_synth_pair~92b8e1712171__timeslice__r0",
+    "iso:resnet50_train[cpu_affinity=[0,1]]~8864c5491af7__isolated__r0",
+    "llm_prefill_vs_cpu[threads=10]~40975b345333__timeslice__r0",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=18]~b7258eb6f47a__isolated__r0",
+    "resnet_train_vs_cpu[threads=10]~c6c119f92f6f__timeslice__r0",
+    "resnet_realdata_pair~5503eb075156__timeslice__r0",
+    "llm_prefill_vs_cpu[threads=16]~e0c73c1a1371__timeslice__r0",
+    "iso:mobilenet_train~a29dfd31b7b1__isolated__r0",
+    "llm_infer_vs_cpu[threads=16]~f607d6ffaddb__timeslice__r0",
+    "iso:llm_infer[cpu_affinity=[0,1]]~d4a810d06799__isolated__r1",
+    "resnet_train_vs_cpu[threads=10]~c6c119f92f6f__timeslice__r1",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=16]~bd0ac1ac7ca4__isolated__r1",
+    "iso:llm_prefill[cpu_affinity=[0,1]]~3f3c92b2914d__isolated__r1",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=18]~b7258eb6f47a__isolated__r1",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=2]~889f367fd865__isolated__r1",
+    "resnet_train_vs_cpu[threads=2]~ac115af918e5__timeslice__r1",
+    "iso:llm_infer~2429f922b56f__isolated__r1",
+    "resnet_synth_pair~92b8e1712171__timeslice__r1",
+    "llm_prefill_vs_cpu[threads=4]~4f2425c41503__timeslice__r1",
+    "resnet_realdata_pair~5503eb075156__timeslice__r1",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=4]~630048bb88a5__isolated__r1",
+    "resnet_train_vs_cpu[threads=16]~f98761828ff4__timeslice__r1",
+    "iso:mobilenet_train~a29dfd31b7b1__isolated__r1",
+    "llm_infer_vs_cpu[threads=16]~f607d6ffaddb__timeslice__r1",
+    "llm_infer_vs_cpu[threads=4]~7f4c166e03b6__timeslice__r1",
+    "iso:resnet50_train~10772f5b18f8__isolated__r1",
+    "resnet_realdata_vs_llm~39fcc2a77ade__timeslice__r1",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=10]~cb60efe548eb__isolated__r1",
+    "iso:resnet50_train[data=real_cpu,num_workers=4]~b0c0f76d5122__isolated__r1",
+    "llm_prefill_vs_cpu[threads=10]~40975b345333__timeslice__r1",
+    "resnet_synth_vs_llm~343622231e4a__timeslice__r1",
+    "iso:mobilenet_train[data=real_cpu,num_workers=4]~4c5a469dabdd__isolated__r1",
+    "llm_prefill_vs_cpu[threads=16]~e0c73c1a1371__timeslice__r1",
+    "llm_infer_vs_cpu[threads=2]~416ea294add3__timeslice__r1",
+    "llm_prefill_vs_cpu[threads=2]~00ce5a22d9b3__timeslice__r1",
+    "llm_infer_vs_cpu[threads=18]~c48d129e4e71__timeslice__r1",
+    "resnet_train_vs_cpu[threads=4]~5e3f09e8ea4d__timeslice__r1",
+    "llm_infer_vs_cpu[threads=10]~eb4f25251258__timeslice__r1",
+    "iso:resnet50_train[cpu_affinity=[0,1]]~8864c5491af7__isolated__r1",
+    "resnet_train_vs_cpu[threads=18]~029c16a30ab5__timeslice__r1",
+    "llm_prefill_vs_cpu[threads=18]~b9c424cba90a__timeslice__r1",
+    "resnet_train_vs_cpu[threads=2]~ac115af918e5__timeslice__r2",
+    "iso:mobilenet_train~a29dfd31b7b1__isolated__r2",
+    "resnet_synth_pair~92b8e1712171__timeslice__r2",
+    "llm_infer_vs_cpu[threads=16]~f607d6ffaddb__timeslice__r2",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=18]~b7258eb6f47a__isolated__r2",
+    "resnet_train_vs_cpu[threads=18]~029c16a30ab5__timeslice__r2",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=2]~889f367fd865__isolated__r2",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=10]~cb60efe548eb__isolated__r2",
+    "resnet_train_vs_cpu[threads=4]~5e3f09e8ea4d__timeslice__r2",
+    "llm_prefill_vs_cpu[threads=16]~e0c73c1a1371__timeslice__r2",
+    "iso:llm_infer[cpu_affinity=[0,1]]~d4a810d06799__isolated__r2",
+    "resnet_realdata_vs_llm~39fcc2a77ade__timeslice__r2",
+    "llm_prefill_vs_cpu[threads=10]~40975b345333__timeslice__r2",
+    "llm_infer_vs_cpu[threads=4]~7f4c166e03b6__timeslice__r2",
+    "iso:resnet50_train[data=real_cpu,num_workers=4]~b0c0f76d5122__isolated__r2",
+    "llm_infer_vs_cpu[threads=2]~416ea294add3__timeslice__r2",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=4]~630048bb88a5__isolated__r2",
+    "resnet_train_vs_cpu[threads=16]~f98761828ff4__timeslice__r2",
+    "iso:mobilenet_train[data=real_cpu,num_workers=4]~4c5a469dabdd__isolated__r2",
+    "iso:llm_prefill[cpu_affinity=[0,1]]~3f3c92b2914d__isolated__r2",
+    "llm_prefill_vs_cpu[threads=18]~b9c424cba90a__timeslice__r2",
+    "resnet_train_vs_cpu[threads=10]~c6c119f92f6f__timeslice__r2",
+    "iso:resnet50_train[cpu_affinity=[0,1]]~8864c5491af7__isolated__r2",
+    "llm_infer_vs_cpu[threads=18]~c48d129e4e71__timeslice__r2",
+    "llm_infer_vs_cpu[threads=10]~eb4f25251258__timeslice__r2",
+    "llm_prefill_vs_cpu[threads=2]~00ce5a22d9b3__timeslice__r2",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=16]~bd0ac1ac7ca4__isolated__r2",
+    "iso:llm_infer~2429f922b56f__isolated__r2",
+    "resnet_synth_vs_llm~343622231e4a__timeslice__r2",
+    "llm_prefill_vs_cpu[threads=4]~4f2425c41503__timeslice__r2",
+    "iso:resnet50_train~10772f5b18f8__isolated__r2",
+    "resnet_realdata_pair~5503eb075156__timeslice__r2",
+    "resnet_realdata_pair~5503eb075156__timeslice__r3",
+    "resnet_synth_vs_llm~343622231e4a__timeslice__r3",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=10]~cb60efe548eb__isolated__r3",
+    "llm_infer_vs_cpu[threads=2]~416ea294add3__timeslice__r3",
+    "iso:resnet50_train~10772f5b18f8__isolated__r3",
+    "llm_infer_vs_cpu[threads=18]~c48d129e4e71__timeslice__r3",
+    "llm_prefill_vs_cpu[threads=2]~00ce5a22d9b3__timeslice__r3",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=4]~630048bb88a5__isolated__r3",
+    "iso:resnet50_train[data=real_cpu,num_workers=4]~b0c0f76d5122__isolated__r3",
+    "iso:llm_infer~2429f922b56f__isolated__r3",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=18]~b7258eb6f47a__isolated__r3",
+    "iso:llm_infer[cpu_affinity=[0,1]]~d4a810d06799__isolated__r3",
+    "llm_infer_vs_cpu[threads=4]~7f4c166e03b6__timeslice__r3",
+    "resnet_train_vs_cpu[threads=2]~ac115af918e5__timeslice__r3",
+    "iso:mobilenet_train~a29dfd31b7b1__isolated__r3",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=2]~889f367fd865__isolated__r3",
+    "resnet_train_vs_cpu[threads=16]~f98761828ff4__timeslice__r3",
+    "llm_infer_vs_cpu[threads=10]~eb4f25251258__timeslice__r3",
+    "iso:resnet50_train[cpu_affinity=[0,1]]~8864c5491af7__isolated__r3",
+    "llm_prefill_vs_cpu[threads=4]~4f2425c41503__timeslice__r3",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=16]~bd0ac1ac7ca4__isolated__r3",
+    "llm_prefill_vs_cpu[threads=16]~e0c73c1a1371__timeslice__r3",
+    "resnet_realdata_vs_llm~39fcc2a77ade__timeslice__r3",
+    "resnet_train_vs_cpu[threads=18]~029c16a30ab5__timeslice__r3",
+    "llm_prefill_vs_cpu[threads=10]~40975b345333__timeslice__r3",
+    "llm_prefill_vs_cpu[threads=18]~b9c424cba90a__timeslice__r3",
+    "iso:llm_prefill[cpu_affinity=[0,1]]~3f3c92b2914d__isolated__r3",
+    "iso:mobilenet_train[data=real_cpu,num_workers=4]~4c5a469dabdd__isolated__r3",
+    "resnet_train_vs_cpu[threads=10]~c6c119f92f6f__timeslice__r3",
+    "resnet_train_vs_cpu[threads=4]~5e3f09e8ea4d__timeslice__r3",
+    "resnet_synth_pair~92b8e1712171__timeslice__r3",
+    "llm_infer_vs_cpu[threads=16]~f607d6ffaddb__timeslice__r3",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=10]~cb60efe548eb__isolated__r4",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=18]~b7258eb6f47a__isolated__r4",
+    "iso:resnet50_train~10772f5b18f8__isolated__r4",
+    "resnet_synth_vs_llm~343622231e4a__timeslice__r4",
+    "resnet_train_vs_cpu[threads=16]~f98761828ff4__timeslice__r4",
+    "resnet_synth_pair~92b8e1712171__timeslice__r4",
+    "iso:mobilenet_train[data=real_cpu,num_workers=4]~4c5a469dabdd__isolated__r4",
+    "iso:resnet50_train[cpu_affinity=[0,1]]~8864c5491af7__isolated__r4",
+    "resnet_train_vs_cpu[threads=4]~5e3f09e8ea4d__timeslice__r4",
+    "llm_prefill_vs_cpu[threads=16]~e0c73c1a1371__timeslice__r4",
+    "llm_infer_vs_cpu[threads=10]~eb4f25251258__timeslice__r4",
+    "iso:llm_infer~2429f922b56f__isolated__r4",
+    "llm_prefill_vs_cpu[threads=2]~00ce5a22d9b3__timeslice__r4",
+    "iso:llm_prefill[cpu_affinity=[0,1]]~3f3c92b2914d__isolated__r4",
+    "resnet_train_vs_cpu[threads=2]~ac115af918e5__timeslice__r4",
+    "iso:mobilenet_train~a29dfd31b7b1__isolated__r4",
+    "resnet_realdata_vs_llm~39fcc2a77ade__timeslice__r4",
+    "iso:llm_infer[cpu_affinity=[0,1]]~d4a810d06799__isolated__r4",
+    "llm_infer_vs_cpu[threads=16]~f607d6ffaddb__timeslice__r4",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=4]~630048bb88a5__isolated__r4",
+    "resnet_realdata_pair~5503eb075156__timeslice__r4",
+    "iso:resnet50_train[data=real_cpu,num_workers=4]~b0c0f76d5122__isolated__r4",
+    "llm_infer_vs_cpu[threads=4]~7f4c166e03b6__timeslice__r4",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=2]~889f367fd865__isolated__r4",
+    "llm_prefill_vs_cpu[threads=18]~b9c424cba90a__timeslice__r4",
+    "resnet_train_vs_cpu[threads=18]~029c16a30ab5__timeslice__r4",
+    "resnet_train_vs_cpu[threads=10]~c6c119f92f6f__timeslice__r4",
+    "llm_infer_vs_cpu[threads=18]~c48d129e4e71__timeslice__r4",
+    "llm_prefill_vs_cpu[threads=4]~4f2425c41503__timeslice__r4",
+    "llm_prefill_vs_cpu[threads=10]~40975b345333__timeslice__r4",
+    "llm_infer_vs_cpu[threads=2]~416ea294add3__timeslice__r4",
+    "iso:cpu_stress[cpu_affinity=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],threads=16]~bd0ac1ac7ca4__isolated__r4"
+  ]
+}

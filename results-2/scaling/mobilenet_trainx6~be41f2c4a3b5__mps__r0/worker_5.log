@@ -1,0 +1,1 @@
+[worker] t5 mobilenet_train: 147.9 samples/s p99=473.5 ms steps=208

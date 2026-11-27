@@ -1,0 +1,2 @@
+[worker] t0 mobilenet_train: 283.7 samples/s p99=339.9 ms steps=266
+[worker] t1 lora_llm: 4266.7 tokens/s p99=528.7 ms steps=125

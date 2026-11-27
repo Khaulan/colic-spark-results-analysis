@@ -1,0 +1,2 @@
+[worker] t0 bert_infer: 206.9 samples/s p99=111523.1 ms steps=4656
+[worker] t1 bert_finetune: 212.1 samples/s p99=153.9 ms steps=1193
